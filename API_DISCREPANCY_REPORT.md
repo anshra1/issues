@@ -1,20 +1,13 @@
 # Backend Issue: Missing userId in Signup Response
 
-**Issue:** The deployed signup endpoint (`POST /api/v1/auth/signup`) returns only `{"message": "..."}` but is expected to return `{"message": "...", "userId": "..."}`.
+**Issue:**
+The live server API (`POST /api/v1/auth/signup`) does not send back the `userId`. It only sends a message.
 
-**Expected (based on local code):**
-```json
-{
-  "message": "Signup created. Verify your email with the OTP sent.",
-  "userId": "123e4567-e89b-12d3-a456-426614174000"
-}
-```
+**Expected:**
+It should send both the message and the `userId`.
 
-**Actual (deployed):**
-```json
-{
-  "message": "Signup created. Verify your email with the OTP sent."
-}
-```
+**Root Cause:**
+The backend code in this project is correct and sends the `userId`. The problem is likely that the live server is running an old version of the code.
 
-**Consequence:** Frontend crashes when trying to access `userId` from the response.
+**Consequence:**
+The app crashes because it expects the `userId` to be there.
